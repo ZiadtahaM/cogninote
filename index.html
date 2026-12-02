@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>cogninote</title>
+<style>
+body{margin:0;background:#0d1117;color:#e6edf3;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+main{max-width:860px;margin:0 auto;padding:48px 24px}
+h1{font-size:2rem;margin:0 0 8px}
+.desc{color:#9da7b3;font-size:1.1rem;margin:0 0 8px}
+.forknote{background:#1c2129;border:1px solid #30363d;border-radius:8px;padding:10px 14px;color:#9da7b3;font-size:.9rem;margin:16px 0}
+.forknote a{color:#6ea8fe}
+article{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:24px 28px;margin-top:20px}
+article h1,article h2,article h3{margin-top:1.2em}
+article a{color:#6ea8fe}
+article img{max-width:100%}
+article pre{background:#0d1117;padding:12px;border-radius:8px;overflow-x:auto}
+article code{background:#1c2129;padding:2px 6px;border-radius:4px;font-size:.9em}
+article pre code{background:none;padding:0}
+footer{margin-top:28px;font-size:.95rem}
+footer a{color:#6ea8fe;text-decoration:none;border:1px solid #30363d;border-radius:8px;padding:10px 16px;display:inline-block}
+</style></head><body><main>
+<h1>cogninote</h1>
+<p class="desc">Notes app with image OCR, semantic search and tagging (TypeScript)</p>
+
+<article><h1>CogniNote: Semantic Knowledge &amp; Multimodal OCR Notes Engine</h1>
+<p>Fullstack AI-assisted knowledge management and document extraction engine featuring automated image OCR pipelines, vector semantic search, and document tagging.</p>
+<div class="highlight highlight-source-mermaid"><pre class="notranslate"><span class="pl-k">graph</span> <span class="pl-c1">TD</span>
+    <span class="pl-ent">Client</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span>React TypeScript Frontend<span class="pl-pds"><span class="pl-sg">]</span></span></span> <span class="pl-k">--&gt;</span><span class="pl-k">|</span><span class="pl-s">REST API</span><span class="pl-k">|</span> <span class="pl-ent">API</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span>FastAPI Application Server<span class="pl-pds"><span class="pl-sg">]</span></span></span>
+    <span class="pl-ent">API</span> <span class="pl-k">--&gt;</span> <span class="pl-ent">OCR</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span>Tesseract OCR Processing Pipeline<span class="pl-pds"><span class="pl-sg">]</span></span></span>
+    <span class="pl-ent">API</span> <span class="pl-k">--&gt;</span> <span class="pl-ent">LLM</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span>Google Gemini Inference Engine<span class="pl-pds"><span class="pl-sg">]</span></span></span>
+    <span class="pl-ent">API</span> <span class="pl-k">--&gt;</span> <span class="pl-ent">Mongo</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[(</span></span>MongoDB Document &amp; Metadata Store<span class="pl-pds"><span class="pl-sg">)]</span></span></span>
+    <span class="pl-ent">OCR</span> <span class="pl-k">--&gt;</span> <span class="pl-ent">Extraction</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span>Text &amp; Entity Extractor<span class="pl-pds"><span class="pl-sg">]</span></span></span>
+    <span class="pl-ent">Extraction</span> <span class="pl-k">--&gt;</span> <span class="pl-ent">Mongo</span>
+    <span class="pl-ent">LLM</span> <span class="pl-k">--&gt;</span> <span class="pl-ent">Synthesis</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span>Summary &amp; Search Context<span class="pl-pds"><span class="pl-sg">]</span></span></span>
+    <span class="pl-ent">Synthesis</span> <span class="pl-k">--&gt;</span> <span class="pl-ent">Client</span></pre></div>
+<h2>Architectural Overview</h2>
+<p>CogniNote combines document digitization with generative synthesis. When a user uploads handwritten notes, diagrams, or printed documents, the backend routes the media through a preprocessing pipeline before executing OCR extraction. Extracted textual contents are indexed in MongoDB alongside structural metadata, enabling instant keyword and semantic queries across notebooks.</p>
+<h3>System Components</h3>
+<ul>
+<li><strong>FastAPI Core (<code class="notranslate">backend/main.py</code>)</strong>: Asynchronous REST endpoints managing note lifecycle, image uploads, search queries, and AI prompt synthesis.</li>
+<li><strong>OCR Ingestion Pipeline</strong>: Integrates Tesseract OCR with adaptive image binarization for clean character extraction from varied paper contrasts.</li>
+<li><strong>Document Store</strong>: MongoDB document collections indexing note titles, OCR output, tags, timestamps, and hierarchical folder associations.</li>
+<li><strong>Frontend SPA (<code class="notranslate">frontend/</code>)</strong>: Modern React TypeScript user interface with real-time markdown preview, responsive sidebar navigation, and search filtering.</li>
+</ul>
+<h2>Technology Stack</h2>
+<ul>
+<li><strong>Backend</strong>: Python 3.11+, FastAPI, Uvicorn, Motor / PyMongo, PyTesseract, Google Generative AI SDK</li>
+<li><strong>Frontend</strong>: React 18, TypeScript, Vite, Tailwind CSS, Lucide Icons</li>
+<li><strong>Database</strong>: MongoDB 6.0+</li>
+</ul>
+<h2>Local Setup</h2>
+<h3>Backend Setup</h3>
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c1">cd</span> backend
+python -m venv venv
+<span class="pl-c1">source</span> venv/bin/activate  <span class="pl-c"><span class="pl-c">#</span> On Windows: venv\Scripts\activate</span>
+pip install -r requirements.txt
+cp .env.example .env     <span class="pl-c"><span class="pl-c">#</span> Configure GOOGLE_API_KEY and MONGO_URI</span>
+uvicorn main:app --reload --port 8000</pre></div>
+<h3>Frontend Setup</h3>
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c1">cd</span> frontend
+npm install
+npm run dev</pre></div></article>
+<footer><a href="https://github.com/ZiadtahaM/cogninote">View on GitHub</a></footer>
+</main></body></html>
