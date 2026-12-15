@@ -1,53 +1,22 @@
-# CogniNote: Semantic Knowledge & Multimodal OCR Notes Engine
+# CogniNote (frontend only)
 
-Fullstack AI-assisted knowledge management and document extraction engine featuring automated image OCR pipelines, vector semantic search, and document tagging.
+A Create React App front end for a notes app with a file-upload button. The FastAPI backend it calls is not in this repository.
 
-```mermaid
-graph TD
-    Client[React TypeScript Frontend] -->|REST API| API[FastAPI Application Server]
-    API --> OCR[Tesseract OCR Processing Pipeline]
-    API --> LLM[Google Gemini Inference Engine]
-    API --> Mongo[(MongoDB Document & Metadata Store)]
-    OCR --> Extraction[Text & Entity Extractor]
-    Extraction --> Mongo
-    LLM --> Synthesis[Summary & Search Context]
-    Synthesis --> Client
-```
+## What is in here
 
-## Architectural Overview
+- `frontend/src/App.tsx` - the whole app: a note list, an add-note field, and a file input, talking to `http://127.0.0.1:8000` (overridable with `REACT_APP_API_BASE_URL`).
+- `frontend/src/App.test.tsx` - the generated Create React App test.
+- `frontend/` - a standard CRA project with Material UI (`@mui/material`), `react-scripts` and TypeScript.
 
-CogniNote combines document digitization with generative synthesis. When a user uploads handwritten notes, diagrams, or printed documents, the backend routes the media through a preprocessing pipeline before executing OCR extraction. Extracted textual contents are indexed in MongoDB alongside structural metadata, enabling instant keyword and semantic queries across notebooks.
+## What it does
 
-### System Components
+Loads notes from the API, adds a note, and uploads a file to it. All state lives in the component; the data comes from the backend at the URL above.
 
-- **FastAPI Core (`backend/main.py`)**: Asynchronous REST endpoints managing note lifecycle, image uploads, search queries, and AI prompt synthesis.
-- **OCR Ingestion Pipeline**: Integrates Tesseract OCR with adaptive image binarization for clean character extraction from varied paper contrasts.
-- **Document Store**: MongoDB document collections indexing note titles, OCR output, tags, timestamps, and hierarchical folder associations.
-- **Frontend SPA (`frontend/`)**: Modern React TypeScript user interface with real-time markdown preview, responsive sidebar navigation, and search filtering.
+## What it is not
 
-## Technology Stack
+- Not fullstack in this repository: there is no backend code here, so on its own it loads nothing. The earlier README described "automated image OCR pipelines, vector semantic search and document tagging"; none of that code is in this repository.
+- No deployment and no demo URL.
 
-- **Backend**: Python 3.11+, FastAPI, Uvicorn, Motor / PyMongo, PyTesseract, Google Generative AI SDK
-- **Frontend**: React 18, TypeScript, Vite, Tailwind CSS, Lucide Icons
-- **Database**: MongoDB 6.0+
+## Running it
 
-## Local Setup
-
-### Backend Setup
-
-```bash
-cd backend
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-pip install -r requirements.txt
-cp .env.example .env     # Configure GOOGLE_API_KEY and MONGO_URI
-uvicorn main:app --reload --port 8000
-```
-
-### Frontend Setup
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
+`cd frontend && npm install && npm start`, with a compatible API on port 8000.
